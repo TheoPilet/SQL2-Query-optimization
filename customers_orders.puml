@@ -1,0 +1,24 @@
+@startuml customers_orders
+hide circle
+skinparam linetype ortho
+
+entity "customers" as customers {
+  id : INT <<PK>>
+  --
+  first_name : VARCHAR(50)
+  last_name : VARCHAR(50)
+  email : VARCHAR(100) <<UNIQUE>>
+  created_at : DATETIME
+}
+
+entity "orders" as orders {
+  id : INT <<PK>>
+  --
+  customer_id : INT <<FK>>
+  total_amount : DECIMAL(10,2)
+  status : VARCHAR(20)
+  order_date : DATETIME
+}
+
+customers "1" -- "0..*" orders : "passe"
+@enduml
